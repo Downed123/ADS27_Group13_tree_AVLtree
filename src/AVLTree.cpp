@@ -1,14 +1,18 @@
 #include "AVLTree.hpp"
 
+AVLTree::AVLTree() {
+    root = nullptr;
+}
+
 AVLTree::~AVLTree() {
     clear();
 }
 
-void AVLTree::insert(int key, int val, heritage::TreeMetrics& m) {
+void AVLTree::insert(int key, int val, TreeMetrics& m) {
     // TODO: Implement insertion
 }
 
-bool AVLTree::find(int key, int& out, heritage::TreeMetrics& m) const {
+bool AVLTree::find(int key, int& out, TreeMetrics& m) const {
     // TODO: Implement search
     return false;
 }
