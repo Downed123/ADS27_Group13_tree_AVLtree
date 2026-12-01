@@ -71,4 +71,23 @@ the process consists of the following steps:
 2. **Insert the new element.** If the value does not already exist, we look at the last node in the recorded chain and we insert the new element on the left (if new < current) or right (if new > current) if the current node does not have a child in the picked direction.
 3. **Update balance information.** the algorithm updates the binary indicators associated with the nodes along the recorded path.
 4. **Identify possible imbalance.** If inserting a new node causes a subtree to become too tall, the admissibility condition may be violated.
-5. **Reorganize the tree.** 
+5. **Reorganize the tree.**
+
+
+
+
+The review paper explains balancing steps in more detail.
+
+after adding a new item, we need to inspect the tree to see if it is still AVL. 
+We start by inspecting the node from which the new node is dependent.
+  
+This node may have had no subtrees at all (C1), or it may have had a subtree on the opposite side of the new item consisting of only one node (C2).
+
+if we have C1, then the new item will generate an excess, so we will need to inspect the prior node as well.  
+Instead, if C2 is obtained, the new item will not change the length of any subtree, hence the potential excess is absorbed, and the process is complete.
+
+if, during the process of examination of the nodes, we happen upon a node with C3 (attempt to lengthen the already longer subtree) a change procedure must be invoked.
+
+The node at which C3 is found is called "critical node", and it is assumed to have 2 subtrees of original length X and X-1.
+
+in the review paper a tag (binary values) is added, of value 20, indicating a rebalancing is required.
