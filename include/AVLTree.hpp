@@ -2,6 +2,7 @@
 #define AVL_TREE_H
 
 #include "SearchTree.hpp"
+#include "AVLNode.hpp"
 
 class AVLTree : public SearchTree {
 public:
@@ -14,6 +15,12 @@ public:
     void clear() noexcept override;
 
     ~AVLTree() override;
+
+private:
+    void insertRecursive(Node*& subRoot, int key, int val, bool& taller, TreeMetrics& m);
+
+    void leftBalanceI(Node*& subRoot);
+    void rightBalanceI(Node*& subRoot);
 };
 
 #endif
