@@ -2,7 +2,7 @@
 #define SEARCH_TREE_H
 
 #include "Node.hpp"
-#include "ADS_metrics.hpp"
+#include "../metrics/ADS_metrics.hpp"
 
 using heritage::TreeMetrics;
 

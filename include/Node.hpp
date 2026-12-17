@@ -8,6 +8,8 @@ struct Node {
     Node* left {nullptr};
     Node* right {nullptr};
     Node* parent {nullptr};
+
+    virtual ~Node() = default;
 };
 
 #endif
