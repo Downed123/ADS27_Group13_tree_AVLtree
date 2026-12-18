@@ -1,0 +1,47 @@
+# AVL Trees
+**Group members**: Samuele Bonecher, Kevin Alexander Vargas Castro, Gabriel Poenariu
+
+## Introduction
+
+AVL Trees were originally introduced by Soviet mathematicians Georgy M. Adelson-Velsky and Evgenii M. Landis in their paper "[An algorithm for the organization of information](/papers/AED2-10-avl-paper.pdf)", published in Russian in 1962 and later translated into English by Myron J. Ricci in the same year.
+AVL Tree was the first self-balancing binary search tree data structure.
+
+The name "AVL Trees" is not the original name for the algorithm and was popularized by Caxton C. Foster's 1965 ACM paper ["Information Storage and Retrieval Using AVL Trees"](/papers/Information_storage_and_retrieval_using_AVL_Trees_1965.pdf), where AVL is simply an initialism for the original authors' surnames (**A**delson-**V**elsky **L**andis).
+
+## Why it was needed
+
+In standard binary search trees, the ability to maintain a dynamic ordered dictionary comes down mostly to luck: once a root is chosen, nothing stops the tree from quickly becoming unbalanced as new keys are added.
+The AVL algorithm solves this problem, and keeps lookup, insertion, and deletion operations fast even in the worst case, without requiring manual rebuilding of the tree.
+
+## Time and space complexity
+
+| Operation | Average Case | Worst Case |
+|-----------|--------------|------------|
+| Search | $O(\log n)$ | $O(\log n)$ |
+| Insertion | $O(\log n)$ | $O(\log n)$ |
+| Deletion | $O(\log n)$ | $O(\log n)$ |
+| Traversal | $O(n)$ | $O(n)$ |
+
+## Historical context
+
+Both authors were already established Soviet mathematicians at the time of publication, with Adelson-Velsky working at the Institute for Theoretical and Experimental Physics (ITEP).
+
+Since both authors were trained as pure mathematicians and structured high-level languages with native pointer records did not yet exist in 1962, the original paper did not include a pseudocode implementation.
+
+The authors presented the structure in formal mathematical and graph-theoretic notation.
+
+The earliest code implementation we were able to find was Donald Knuth's, written in [MIX assembly language](https://en.wikipedia.org/wiki/MIX_(abstract_machine)) for his book [*The Art of Computer Programming, Vol. 3* (1973)](/papers/Knuth-Balanced-Trees.pdf).
+
+### Hardware limitations
+
+The AVL algorithm's design was directly shaped by the hardware realities of early-1960s mainframes, such as the M-2 and the M-20.
+The impact can be seen in various design choices, such as requiring only 2 bits per node to record the balance state, instead of storing the full subtree height or size due to the scarcity of fast memory and the decision to favor a linked-node representation, as shifting large sorted arrays was too expensive.
+
+### Earlier methods
+
+The authors were likely influenced by earlier methods, such as:
+
+- **Unbalanced binary search trees** (1960-1962): independently published by P. F. Windley (1960), A. D. Booth and A. J. T. Colin (1960), and T. N. Hibbard (1962).
+- **Sequential tables**
+- **Linked lists**
+
