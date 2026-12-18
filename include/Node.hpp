@@ -1,6 +1,7 @@
 #ifndef NODE_H
 #define NODE_H
 
+// common node for search trees
 struct Node {
     int key;
     int value;

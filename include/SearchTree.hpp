@@ -6,6 +6,7 @@
 
 using heritage::TreeMetrics;
 
+// Abstract base class defining the common interface for search tree
 class SearchTree {
 protected:
     Node* root {nullptr};

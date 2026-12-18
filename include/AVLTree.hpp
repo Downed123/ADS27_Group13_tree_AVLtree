@@ -22,6 +22,7 @@ public:
 private:
     void insertRecursive(Node *&subRoot, int key, int val, bool &taller, TreeMetrics &m);
 
+    // Restores AVL balance when one subtree becomes too tall
     void leftBalanceI(Node *&subRoot);
     void rightBalanceI(Node *&subRoot);
 
