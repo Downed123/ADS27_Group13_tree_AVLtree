@@ -1,1 +1,5 @@
 main
+benchmark
+bench/plots
+bench/results.csv
+bench/environment.txt
