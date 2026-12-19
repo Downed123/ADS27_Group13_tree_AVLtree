@@ -12,32 +12,42 @@ AVLTree::~AVLTree()
 
 void AVLTree::insert(int key, int val, TreeMetrics &m)
 {
-    (void)m;
+    heritage::ScopedTimer timer(m.elapsed_us);
+
     // Tracks whether insertion increased the height of the current subtree
     bool taller = false;
 
-    insertRecursive(root, key, val, taller, m);
+    insertRecursive(root, key, val, taller, m, 0);
 }
 
 bool AVLTree::find(int key, int &out, TreeMetrics &m) const
 {
-    (void)m;
+    heritage::ScopedTimer timer(m.elapsed_us);
+    size_t depth = 0;
+
     Node *current = root;
 
     while (current != nullptr)
     {
+        if (depth > m.max_depth)
+            m.max_depth = depth;
+
         AVLNode *node = static_cast<AVLNode *>(current);
 
+        ++m.key_compares;
         if (key == node->key)
         {
             out = node->value;
             return true;
         }
 
+        ++m.key_compares;
         if (key < node->key)
             current = current->left;
         else
             current = current->right;
+
+        ++depth;
     }
 
     return false;
@@ -60,13 +70,16 @@ void AVLTree::clear() noexcept
     root = nullptr;
 }
 
-void AVLTree::insertRecursive(Node *&subRoot, int key, int val, bool &taller, TreeMetrics &m)
+void AVLTree::insertRecursive(Node *&subRoot, int key, int val, bool &taller, TreeMetrics &m, size_t depth)
 {
-    (void)m;
+    if (depth > m.max_depth)
+        m.max_depth = depth;
+
     // Base case: create a new node when an empty subtree is reached
     if (subRoot == nullptr)
     {
         AVLNode *newNode = new AVLNode;
+        ++m.node_allocs;
 
         newNode->key = key;
         newNode->value = val;
@@ -80,16 +93,18 @@ void AVLTree::insertRecursive(Node *&subRoot, int key, int val, bool &taller, Tr
 
     AVLNode *current = static_cast<AVLNode *>(subRoot);
 
+    ++m.key_compares;
     if (key == current->key)
     {
         taller = false;
         return;
     }
 
+    ++m.key_compares;
     if (key < current->key)
     {
         // Recursively insert into the left subtree
-        insertRecursive(current->left, key, val, taller, m);
+        insertRecursive(current->left, key, val, taller, m, depth + 1);
 
         // Update the balance factor based on the change in left subtree height
         if (taller)
@@ -98,7 +113,7 @@ void AVLTree::insertRecursive(Node *&subRoot, int key, int val, bool &taller, Tr
             {
 
             case Balance::LEFT_LONGER:
-                leftBalanceI(subRoot);
+                leftBalanceI(subRoot, m);
                 taller = false;
                 break;
 
@@ -117,7 +132,7 @@ void AVLTree::insertRecursive(Node *&subRoot, int key, int val, bool &taller, Tr
     else
     {
         // Recursively insert into the right subtree
-        insertRecursive(current->right, key, val, taller, m);
+        insertRecursive(current->right, key, val, taller, m, depth + 1);
 
         // Update the balance factor based on the change in right subtree height
         if (taller)
@@ -136,7 +151,7 @@ void AVLTree::insertRecursive(Node *&subRoot, int key, int val, bool &taller, Tr
                 break;
 
             case Balance::RIGHT_LONGER:
-                rightBalanceI(subRoot);
+                rightBalanceI(subRoot, m);
                 taller = false;
                 break;
             }
@@ -146,7 +161,7 @@ void AVLTree::insertRecursive(Node *&subRoot, int key, int val, bool &taller, Tr
 
 // Handles a left-heavy imbalance using either
 // a single right rotation (LL case) or a double left-right rotation (LR case)
-void AVLTree::leftBalanceI(Node *&subRoot)
+void AVLTree::leftBalanceI(Node *&subRoot, TreeMetrics &m)
 {
     if (subRoot == nullptr || subRoot->left == nullptr)
         return;
@@ -160,7 +175,7 @@ void AVLTree::leftBalanceI(Node *&subRoot)
         root->balance = Balance::EQUAL;
         left->balance = Balance::EQUAL;
 
-        rightRotate(subRoot);
+        rightRotate(subRoot, m);
         break;
 
     case Balance::RIGHT_LONGER:
@@ -189,8 +204,8 @@ void AVLTree::leftBalanceI(Node *&subRoot)
 
         right->balance = Balance::EQUAL;
 
-        leftRotate(root->left);
-        rightRotate(subRoot);
+        leftRotate(root->left, m);
+        rightRotate(subRoot, m);
         break;
     }
 
@@ -201,7 +216,7 @@ void AVLTree::leftBalanceI(Node *&subRoot)
 
 // Handles a right-heavy imbalance using either
 // a single left rotation (RR case) or a double right-left rotation (RL case)
-void AVLTree::rightBalanceI(Node *&subRoot)
+void AVLTree::rightBalanceI(Node *&subRoot, TreeMetrics &m)
 {
     if (subRoot == nullptr || subRoot->right == nullptr)
         return;
@@ -215,7 +230,7 @@ void AVLTree::rightBalanceI(Node *&subRoot)
         root->balance = Balance::EQUAL;
         right->balance = Balance::EQUAL;
 
-        leftRotate(subRoot);
+        leftRotate(subRoot, m);
         break;
 
     case Balance::LEFT_LONGER:
@@ -244,8 +259,8 @@ void AVLTree::rightBalanceI(Node *&subRoot)
 
         left->balance = Balance::EQUAL;
 
-        rightRotate(root->right);
-        leftRotate(subRoot);
+        rightRotate(root->right, m);
+        leftRotate(subRoot, m);
         break;
     }
 
@@ -255,10 +270,12 @@ void AVLTree::rightBalanceI(Node *&subRoot)
 }
 
 // Performs a right rotation, making the left child the new subtree root
-void AVLTree::rightRotate(Node *&subRoot)
+void AVLTree::rightRotate(Node *&subRoot, TreeMetrics &m)
 {
     if (subRoot == nullptr || subRoot->left == nullptr)
         return;
+
+    ++m.rotations;
 
     Node *left = subRoot->left;
 
@@ -269,10 +286,12 @@ void AVLTree::rightRotate(Node *&subRoot)
 }
 
 // Performs a left rotation, making the right child the new subtree root.
-void AVLTree::leftRotate(Node *&subRoot)
+void AVLTree::leftRotate(Node *&subRoot, TreeMetrics &m)
 {
     if (subRoot == nullptr || subRoot->right == nullptr)
         return;
+
+    ++m.rotations;
 
     Node *right = subRoot->right;
 

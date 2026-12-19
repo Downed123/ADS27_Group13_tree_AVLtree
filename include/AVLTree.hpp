@@ -20,14 +20,14 @@ public:
     ~AVLTree() override;
 
 private:
-    void insertRecursive(Node *&subRoot, int key, int val, bool &taller, TreeMetrics &m);
+    void insertRecursive(Node *&subRoot, int key, int val, bool &taller, TreeMetrics &m, size_t depth);
 
     // Restores AVL balance when one subtree becomes too tall
-    void leftBalanceI(Node *&subRoot);
-    void rightBalanceI(Node *&subRoot);
+    void leftBalanceI(Node *&subRoot, TreeMetrics &m);
+    void rightBalanceI(Node *&subRoot, TreeMetrics &m);
 
-    void rightRotate(Node *&subRoot);
-    void leftRotate(Node *&subRoot);
+    void rightRotate(Node *&subRoot, TreeMetrics &m);
+    void leftRotate(Node *&subRoot, TreeMetrics &m);
 
     void inorderRecursive(Node *subRoot, int *out_buf, size_t cap, size_t &index) const;
 

@@ -1,4 +1,4 @@
-
+#include <cassert>
 #include <iostream>
 #include "../include/AVLNode.hpp"
 #include "../include/AVLTree.hpp"
@@ -11,8 +11,9 @@ int main()
     AVLTree tree;
     TreeMetrics metrics{};
 
-    // 1. Test insertion
-    cout << "=== INSERTION TEST ===" << endl;
+    // 1. Test insertion & metrics
+    cout << "--- Insertion Test ---\n";
+    metrics.reset();
 
     tree.insert(30, 300, metrics);
     tree.insert(20, 200, metrics);
@@ -22,70 +23,100 @@ int main()
     tree.insert(25, 250, metrics);
     tree.insert(35, 350, metrics);
 
-    cout << "Insertion completed." << endl;
+    cout << "  Status:          Completed (7 keys inserted)\n";
+    metrics.print();
 
-    // 2. Test find
-    cout << "\n=== FIND TEST ===" << endl;
+    assert(metrics.node_allocs == 7);
+    assert(metrics.rotations == 4);
+    assert(metrics.key_compares == 26);
+    assert(metrics.max_depth == 3);
+    assert(metrics.peak_aux_bytes == 0);
+    assert(metrics.elapsed_us >= 0.0);
 
-    int value;
+    // 1b. Test duplicate insertion
+    cout << "\n--- Duplicate Insertion Test ---\n";
+    metrics.reset();
 
+    tree.insert(25, 999, metrics);
+
+    cout << "  Duplicate Key:   25 (ignored)\n";
+    metrics.print();
+
+    assert(metrics.node_allocs == 0);
+    assert(metrics.rotations == 0);
+    assert(metrics.key_compares == 5);
+    assert(metrics.max_depth == 2);
+    assert(metrics.peak_aux_bytes == 0);
+
+    // 2. Test find & metrics
+    cout << "\n--- Find Test ---\n";
+    metrics.reset();
+
+    int value = 0;
+
+    cout << "  Key 25:          ";
     if (tree.find(25, value, metrics))
-        cout << "Key 25 found. Value: " << value << endl;
+        cout << "Found (value = " << value << ")\n";
     else
-        cout << "Key 25 not found." << endl;
+        cout << "Not found\n";
 
+    assert(value == 250);
+
+    cout << "  Key 99:          ";
     if (tree.find(99, value, metrics))
-        cout << "Key 99 found. Value: " << value << endl;
+        cout << "Found (value = " << value << ")\n";
     else
-        cout << "Key 99 not found." << endl;
+        cout << "Not found\n";
+
+    metrics.print();
+
+    assert(metrics.key_compares == 11);
+    assert(metrics.rotations == 0);
+    assert(metrics.node_allocs == 0);
+    assert(metrics.max_depth == 2);
+    assert(metrics.peak_aux_bytes == 0);
+    assert(metrics.elapsed_us >= 0.0);
 
     // 3. Test inorder traversal
-    cout << "\n=== INORDER TEST ===" << endl;
+    cout << "\n--- Inorder Test ---\n";
 
     int buffer[10];
-
     tree.inorder(buffer, 10);
 
-    cout << "Inorder traversal: ";
-
+    cout << "  Inorder (7):     ";
     for (int i = 0; i < 7; i++)
-        cout << buffer[i] << " ";
-
-    cout << endl;
+        cout << buffer[i] << (i < 6 ? " " : "\n");
 
     // 4. Test buffer capacity
-    cout << "\n=== BUFFER CAPACITY TEST ===" << endl;
+    cout << "\n--- Buffer Capacity Test ---\n";
 
     int smallBuffer[3];
-
     tree.inorder(smallBuffer, 3);
 
-    cout << "First 3 keys: ";
-
+    cout << "  First 3 Keys:    ";
     for (int i = 0; i < 3; i++)
-        cout << smallBuffer[i] << " ";
+        cout << smallBuffer[i] << (i < 2 ? " " : "\n");
 
-    cout << endl;
-
-    // 5. Test clear
-    cout << "\n=== CLEAR TEST ===" << endl;
+    // 5. Test clear & find on empty tree
+    cout << "\n--- Clear Test ---\n";
 
     tree.clear();
+    metrics.reset();
 
-    cout << "Tree cleared." << endl;
+    cout << "  Tree Cleared:    Yes\n";
+    cout << "  Key 30 Lookup:   " << (!tree.find(30, value, metrics) ? "Not found (empty)\n" : "Found\n");
+    metrics.print();
 
-    // Verify tree is empty
-    if (!tree.find(30, value, metrics))
-        cout << "Tree is empty." << endl;
+    assert(metrics.key_compares == 0);
+    assert(metrics.max_depth == 0);
+    assert(metrics.rotations == 0);
+    assert(metrics.node_allocs == 0);
 
     // 6. Test repeated clear
-    cout << "\n=== REPEATED CLEAR TEST ===" << endl;
+    cout << "\n--- Repeated Clear Test ---\n";
 
     tree.clear();
-
-    cout << "Repeated clear completed safely." << endl;
-
-    cout << "\nAll tests completed." << endl;
+    cout << "  Status:          Completed safely\n";
 
     return 0;
 }
