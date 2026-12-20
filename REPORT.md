@@ -45,3 +45,246 @@ The authors were likely influenced by earlier methods, such as:
 - **Sequential tables**
 - **Linked lists**
 
+## Implementation pseudocode
+
+### node structure
+```
+class Node {
+  int key;
+  int val;
+  bin balance;
+  Node leftchild;
+  Node rightchild;
+}
+```
+### search function
+```
+function find(int key, int out, Node root) -> bool
+{
+    while (root != null)
+    {
+        if (key == root.key)
+        {
+            out = root.value;
+            return true;
+        }
+
+        if (key < root.key)
+            root = root.left;
+        else
+            root = root.right;
+    }
+
+    return false;
+}
+```
+### insert function
+```
+function insert(Node root, int key) {
+    bool taller = false;
+
+    insert
+}
+
+function insertRecursive(Node subroot, int key, int val, bool taller) {
+  if (subroot = null) {
+    Node newnode = new;
+    
+    newnode{
+        key = key;
+        val = val;
+        balance = 00;
+    }
+
+    subroot = newnode;
+
+    taller = true;
+    return;
+  }
+
+  if (key == subroot.key){
+    taller = false;
+    return;
+  }
+
+  if (key < subroot.key){
+    insertRecursive(subroot.left, key, val, taller);
+
+    if (taller)
+    {
+        switch (subroot.balance)
+        {
+
+        case 10:
+            leftBalanceI(subroot);
+            taller = false;
+            break;
+
+        case 00:
+            subroot.balance = 10;
+            taller = true;
+            break;
+
+        case 01:
+            subroot.balance = 00;
+            taller = false;
+            break;
+        }
+    }
+  } else {
+    insertRecursive(subroot.right, key, val, taller);
+
+    if (taller)
+    {
+        switch (subroot.balance)
+        {
+
+        case 10:
+            subroot.balance = 00;
+            taller = false;
+            break;
+
+        case 00:
+            subroot.balance = 01;
+            taller = true;
+            break;
+
+        case 01:
+            rightBalanceI(subroot);
+            taller = false;
+            break;
+        }
+    }
+  }
+}
+```
+### balance functions 
+```
+function leftBalanceI(Node subroot)
+{
+    if (subroot == null or subroot.left == null)
+        return;
+
+    switch (left.balance)
+    {
+    case 10:
+        root.balance = 00;
+        left.balance = 00;
+
+        rightRotate(subroot);
+        break;
+
+    case 01:
+    {
+        switch (right.balance)
+        {
+        case 10:
+            root.balance = 01;
+            left.balance = 00;
+            break;
+
+        case 00:
+            root.balance = 00;
+            left.balance = 00;
+            break;
+
+        case 01:
+            root.balance = 00;
+            left.balance = 10;
+            break;
+        }
+
+        right.balance = 00;
+
+        leftRotate(root.left);
+        rightRotate(subroot);
+        break;
+    }
+
+    case 00:
+        break;
+    }
+}
+```
+
+```
+function rightBalanceI(Node subroot)
+{
+    if (subroot == null or subroot.right == null)
+        return;
+
+    switch (right.balance)
+    {
+    case 01:
+        root.balance = 00;
+        right.balance = 00;
+
+        leftRotate(subroot);
+        break;
+
+    case 10:
+    {
+        switch (left.balance)
+        {
+        case 10:
+            root.balance = 00;
+            right.balance = 01;
+            break;
+
+        case 00:
+            root.balance = 00;
+            right.balance = 00;
+            break;
+
+        case 01:
+            root.balance = 10;
+            right.balance = 00;
+            break;
+        }
+
+        left.balance = 00;
+
+        rightRotate(root.right);
+        leftRotate(subroot);
+        break;
+    }
+
+    case 00:
+        break;
+    }
+}
+```
+### rotation function
+```
+function rightRotate(Node subroot)
+{
+    if (subroot == null || subroot.left == null)
+        return;
+
+    Node left = subroot.left;
+
+    subroot.left = left.right;
+    left.right = subroot;
+
+    subroot = left;
+}
+
+function leftRotate(Node subroot)
+{
+    if (subroot == null || subroot.right == null)
+        return;
+
+    Node right = subroot.right;
+
+    subroot.right = right.left;
+    right.left = subroot;
+
+    subroot = right;
+}
+```
+
+### implementation choices
+
+we decided to use recursion to implement the recorded chain mentioned in the original paper.
+we also included the taller attribute to check when the balancing function is needed.
+The rest of the code follows the original paper as faithfully as possible.
