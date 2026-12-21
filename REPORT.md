@@ -101,23 +101,23 @@ The implication is that the tree's height grows logarithmically with the number 
 
 ### node structure
 ```
-class Node {
+struct Node {
   int key;
   int val;
   bin balance;
-  Node leftchild;
-  Node rightchild;
+  Node left;
+  Node right;
 }
 ```
 ### search function
 ```
-function find(int key, int out, Node root) -> bool
+function find(Node root, int key, ref int out) -> bool
 {
     while (root != null)
     {
         if (key == root.key)
         {
-            out = root.value;
+            out = root.val;
             return true;
         }
 
@@ -132,20 +132,20 @@ function find(int key, int out, Node root) -> bool
 ```
 ### insert function
 ```
-function insert(Node root, int key) {
+function insert(ref Node root, int key, int val) {
     bool taller = false;
 
-    insert
+    insertRecursive(root, key, val, taller);
 }
 
-function insertRecursive(Node subroot, int key, int val, bool taller) {
-  if (subroot = null) {
-    Node newnode = new;
-    
-    newnode{
+function insertRecursive(ref Node subroot, int key, int val, ref bool taller) {
+  if (subroot == null) {
+    Node newnode = new Node{
         key = key;
         val = val;
         balance = 00;
+        left = null;
+        right = null;
     }
 
     subroot = newnode;
@@ -212,15 +212,17 @@ function insertRecursive(Node subroot, int key, int val, bool taller) {
 ```
 ### balance functions 
 ```
-function leftBalanceI(Node subroot)
+function leftBalanceI(ref Node subroot)
 {
     if (subroot == null or subroot.left == null)
         return;
 
+    Node left = subroot.left;
+
     switch (left.balance)
     {
     case 10:
-        root.balance = 00;
+        subroot.balance = 00;
         left.balance = 00;
 
         rightRotate(subroot);
@@ -228,27 +230,28 @@ function leftBalanceI(Node subroot)
 
     case 01:
     {
-        switch (right.balance)
+        Node leftRight = left.right;
+        switch (leftRight.balance)
         {
         case 10:
-            root.balance = 01;
+            subroot.balance = 01;
             left.balance = 00;
             break;
 
         case 00:
-            root.balance = 00;
+            subroot.balance = 00;
             left.balance = 00;
             break;
 
         case 01:
-            root.balance = 00;
+            subroot.balance = 00;
             left.balance = 10;
             break;
         }
 
-        right.balance = 00;
+        leftRight.balance = 00;
 
-        leftRotate(root.left);
+        leftRotate(subroot.left);
         rightRotate(subroot);
         break;
     }
@@ -260,15 +263,17 @@ function leftBalanceI(Node subroot)
 ```
 
 ```
-function rightBalanceI(Node subroot)
+function rightBalanceI(ref Node subroot)
 {
     if (subroot == null or subroot.right == null)
         return;
 
+    Node right = subroot.right;
+
     switch (right.balance)
     {
     case 01:
-        root.balance = 00;
+        subroot.balance = 00;
         right.balance = 00;
 
         leftRotate(subroot);
@@ -276,27 +281,28 @@ function rightBalanceI(Node subroot)
 
     case 10:
     {
-        switch (left.balance)
+        Node rightLeft = right.left;
+        switch (rightLeft.balance)
         {
         case 10:
-            root.balance = 00;
+            subroot.balance = 00;
             right.balance = 01;
             break;
 
         case 00:
-            root.balance = 00;
+            subroot.balance = 00;
             right.balance = 00;
             break;
 
         case 01:
-            root.balance = 10;
+            subroot.balance = 10;
             right.balance = 00;
             break;
         }
 
-        left.balance = 00;
+        rightLeft.balance = 00;
 
-        rightRotate(root.right);
+        rightRotate(subroot.right);
         leftRotate(subroot);
         break;
     }
@@ -306,11 +312,11 @@ function rightBalanceI(Node subroot)
     }
 }
 ```
-### rotation function
+### rotation functions
 ```
-function rightRotate(Node subroot)
+function rightRotate(ref Node subroot)
 {
-    if (subroot == null || subroot.left == null)
+    if (subroot == null or subroot.left == null)
         return;
 
     Node left = subroot.left;
@@ -321,9 +327,9 @@ function rightRotate(Node subroot)
     subroot = left;
 }
 
-function leftRotate(Node subroot)
+function leftRotate(ref Node subroot)
 {
-    if (subroot == null || subroot.right == null)
+    if (subroot == null or subroot.right == null)
         return;
 
     Node right = subroot.right;
