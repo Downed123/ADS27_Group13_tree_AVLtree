@@ -45,6 +45,58 @@ The authors were likely influenced by earlier methods, such as:
 - **Sequential tables**
 - **Linked lists**
 
+## Algorithm Reconstruction
+
+The paper considers a situation where information arrives sequentially and must be stored in a computer's memory. each information element:
+- Occupies a group of consecutive memory cells.
+- Has an associated numerical value (called "information estimate").
+- Must be retrievable by searching for its numerical estimate.
+
+Two operations should remain efficient as the amount of information increases:
+- Searching
+- Recording (inserting new information)
+
+A conventional BST does not maintain an efficient structure, as certain sets of information could lead to an highly unbalanced tree. In that situation searching could require examining most of the elements.
+
+### The AVL structure
+
+To solve this problem, the authors propose a structure they call an "admissible tree" (what we now know as an AVL tree).
+
+The structure follows the BST principles:
+- Each node is an information element
+- Each node can have a left and right child
+- Elements in the left subtree have smaller estimates than the parent
+- Elements in the right subtree have larger estimate than the parent 
+
+However, an additional restriction is introduced: admissibility. A tree is said to be admissible if, at every node, the difference between the heights of its left and right subtrees does not exceed one in absolute value. This difference is called the balance factor.
+
+The authors specify that to store this balance factor efficiently, each node requires two additional binary indicators to represent whether its left branch is higher (10), its right branch is higher (01), or both are equal heights (00).
+
+The algorithm does not need to store complete subtree heights at every node.
+
+### Mathematical proof
+
+The paper proves that the proposed balancing condition guarantees logarithmic tree height.
+
+$N_n$ is defined as the minimum number of nodes in an admissible tree whose height is $n$. To construct the smallest admissible tree of height $n$, one subtree needs to have height $n-1$, while the other must have a height of at least $n-2$.
+Therefore, $N_n$ satisfies the following recurrence:
+
+$$
+N_n=N_{n-1}+N_{n-2}+1
+$$
+
+Consequently, the upper bound is established as:
+
+$$
+n < \frac{3}{2}\log_2(N+1)
+$$
+
+Where:
+- $n$ is the height of the tree.
+- $N$ is the total number of nodes.
+
+The implication is that the tree's height grows logarithmically with the number of sorted elements, making efficient searching possible.
+
 ## Implementation pseudocode
 
 ### node structure

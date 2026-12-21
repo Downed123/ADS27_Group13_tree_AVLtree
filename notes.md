@@ -1,53 +1,53 @@
-the paper considers a situation where information arrives sequentially and must be stored in a computer's memory.
+The paper considers a situation where information arrives sequentially and must be stored in a computer's memory.
 each information element:
-- occupies a group of consecutive memory cells.
-- has an associated numerical value (called "information estimate").
-- must be retrievable by searching for its numerical estimate.
+- Occupies a group of consecutive memory cells.
+- Has an associated numerical value (called "information estimate").
+- Must be retrievable by searching for its numerical estimate.
 
-two operations should remain efficient as the amount of information increases:
+Two operations should remain efficient as the amount of information increases:
 - Searching
 - Recording (inserting new information)
 
-a conventional BST does not maintain an efficient structure, as certain sets of information could lead to an highly unbalanced tree. In that situation searching could require examining most of the elements.
+A conventional BST does not maintain an efficient structure, as certain sets of information could lead to an highly unbalanced tree. In that situation searching could require examining most of the elements.
 
 ## Introduction of the AVL structure
 
-to solve this problem, the authors propose a structure they call an "admissible tree" (what we now know as an AVL tree).
+To solve this problem, the authors propose a structure they call an "admissible tree" (what we now know as an AVL tree).
 
-the structure follows the BST principles:
-- each node is an information element
-- each node can have a left and right child
-- elements in the left subtree have smaller estimates than the parent
-- elements in the right subtree have larger estimate than the parent 
+The structure follows the BST principles:
+- Each node is an information element
+- Each node can have a left and right child
+- Elements in the left subtree have smaller estimates than the parent
+- Elements in the right subtree have larger estimate than the parent 
 
-however, an additional restriction is introduced:
-admissibility (at every node the difference betwee the maximum lenghts(heights) of the left and right branches must not exceed one).
+However, an additional restriction is introduced: admissibility. A tree is said to be admissible if, at every node, the difference between the heights of its left and right subtrees does not exceed one in absolute value. This difference is called the balance factor.
 
-the authors specify that to store this balance information efficiently, each node requires two additional binary indicators to represent whether its left branch is longer (10), right branch is longer (01), or both are equal lenghts (00)
+The authors specify that to store this balance factor efficiently, each node requires two additional binary indicators to represent whether its left branch is higher (10), its right branch is higher (01), or both are equal heights (00).
 
-the algorithm does not need to store complete subtree heights at every node.
+The algorithm does not need to store complete subtree heights at every node.
 
 ### Mathematical proof
 
-the paper proves that the proposed balancing condition guarantees logarithmic tree height.
+The paper proves that the proposed balancing condition guarantees logarithmic tree height.
 
-$N_n$ is defined as the minimum number of nodes in an admissible tree whose maximum branch length is $n$.
-they derive the recurrence:
+$N_n$ is defined as the minimum number of nodes in an admissible tree whose height is $n$. To construct the smallest admissible tree of height $n$, one subtree needs to have height $n-1$, while the other must have a height of at least $n-2$.
+Therefore, $N_n$ satisfies the following recurrence:
+
 $$
 N_n=N_{n-1}+N_{n-2}+1
 $$
 
-to construct the smallest admissible tree of height $n$, one subtree needs to have height $n-1$, while the other must have height at least $n-2$.
-
 Consequently, the upper bound is established as:
+
 $$
 n < \frac{3}{2}\log_2(N+1)
 $$
-where:
-- $n$ is the maximum branch length
-- $N$ is the total number of nodes
 
-the implication is that the tree's height grows logarithmically with the number of sorted elements, making efficient searching possible. 
+Where:
+- $n$ is the height of the tree.
+- $N$ is the total number of nodes.
+
+The implication is that the tree's height grows logarithmically with the number of sorted elements, making efficient searching possible.
 
 ### Search precedure
 
