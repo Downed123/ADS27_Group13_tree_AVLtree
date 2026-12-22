@@ -35,3 +35,8 @@ Logs the environment, compiles, runs the benchmark, and generates plots if
   - `compares_per_op.png`
   - `time_per_op.png`
   - `rotations_per_insert.png`
+
+# Effort division
+**Kevin Vargas**: algorithm implementation on c++
+
+**Samuele Bonecher, Gabriel Poenariu**: REPORT.md
