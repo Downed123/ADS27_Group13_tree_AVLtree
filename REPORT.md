@@ -45,7 +45,7 @@ The authors were likely influenced by earlier methods, such as:
 - **Sequential tables**
 - **Linked lists**
 
-## Algorithm Reconstruction
+## Algorithm reconstruction
 
 The paper considers a situation where information arrives sequentially and must be stored in a computer's memory. each information element:
 - Occupies a group of consecutive memory cells.
@@ -97,9 +97,64 @@ Where:
 
 The implication is that the tree's height grows logarithmically with the number of sorted elements, making efficient searching possible.
 
+### Search procedure
+
+The search procedure follows the standard BST approach, but, since the tree's height is logarithmically bounded, the number of comparisons is also logarithmically bounded.
+
+The searching requires at most
+
+$$
+O(\log N)
+$$
+
+operations.
+
+### Insertion procedure
+
+Adding a new element must not violate the admissibility restriction.
+
+The process consists of the following steps:
+
+1. **Search for insert position.** The search algorithm is applied to the value of the new information while recording the sequence of nodes visited along the way. The sequence is referred to as *recorded chain*.
+2. **Insert the new element.** If the value does not already exist, we look at the last node in the recorded chain and insert the new element as its left or right child, depending on whether the new value is smaller or bigger than the current one.
+3. **Update balance information.** The algorithm updates the binary factors associated with the nodes along the recorded path.
+4. **Identify possible imbalance.** If inserting a new node causes a subtree to become too tall, the admissibility condition may be violated.
+5. **Reorganize the tree.** If an imbalance is detected, the appropriate rotations are performed.
+
+### Balancing procedure
+
+After inserting a new element, the algorithm examines the nodes in the recorded chain in reverse order, starting from the parent of the inserted node.
+
+Depending on the previous balance factor of the node, three cases are possible:
+
+- **Case 1:** Both subtrees previously had the same height. The insertion increases the height of the current subtree, so the algorithm must continue examining the previous node in the recorded chain.
+- **Case 2:** The insertion occurs in the shorter subtree. The two subtrees now have the same height, meaning that the overall height of the current subtree doesn't change. The process is complete.
+- **Case 3:** The insertion occurs in the already longer subtree. The difference between the heights of the two subtrees becomes two, violating the admissibility condition. A balancing procedure is required.
+
+The node at which C3 occurs is called the *critical node*.
+
+This process continues until either the height of the current subtree remains unchanged or a critical node is encountered.
+
+### Rotation procedure
+
+When an imbalance occurs, the tree must be reorganized without violating the ordering properties of a BST.
+
+Depending on the direction of the imbalance, either a single or double rotation is required.
+
+The four rotation cases are the following:
+
+- **Left-left case:** The left subtree of the critical node became too tall, and its left child is also left-heavy. A right rotation is performed.
+- **Right-right case:** The right subtree of the critical node became too tall, and its right child is also right-heavy. A left rotation is performed.
+- **Left-right case:** A left rotation is performed on the left child, followed by a right rotation on the critical node.
+- **Right-left case:** A right rotation is performed on the right child, followed by a left rotation on the critical node.
+
+After the rotations, the height of the reorganized subtree is restored to its height before the insertion.
+Therefore, no further balancing is required along the recorded chain.
+The balance factors of the affected nodes are also updated.
+
 ## Implementation pseudocode
 
-### node structure
+### Node structure
 ```
 struct Node {
   int key;
@@ -109,7 +164,7 @@ struct Node {
   Node right;
 }
 ```
-### search function
+### Search function
 ```
 function find(Node root, int key, ref int out) -> bool
 {
@@ -130,7 +185,7 @@ function find(Node root, int key, ref int out) -> bool
     return false;
 }
 ```
-### insert function
+### Insert function
 ```
 function insert(ref Node root, int key, int val) {
     bool taller = false;
@@ -210,7 +265,7 @@ function insertRecursive(ref Node subroot, int key, int val, ref bool taller) {
   }
 }
 ```
-### balance functions 
+### Balance functions 
 ```
 function leftBalanceI(ref Node subroot)
 {
@@ -312,7 +367,7 @@ function rightBalanceI(ref Node subroot)
     }
 }
 ```
-### rotation functions
+### Rotation functions
 ```
 function rightRotate(ref Node subroot)
 {
@@ -341,8 +396,8 @@ function leftRotate(ref Node subroot)
 }
 ```
 
-### implementation choices
+### Implementation choices
 
-we decided to use recursion to implement the recorded chain mentioned in the original paper.
-we also included the taller attribute to check when the balancing function is needed.
+We decided to use recursion to implement the recorded chain mentioned in the original paper.
+We also included the taller attribute to check when the balancing function is needed.
 The rest of the code follows the original paper as faithfully as possible.
