@@ -86,19 +86,13 @@ Where:
 - $n$ is the height of the tree.
 - $N$ is the total number of nodes.
 
-The implication is that the tree's height grows logarithmically with the number of sorted elements, making efficient searching possible.
+The implication is that the tree's height grows logarithmically with the number of stored elements, making efficient searching possible.
 
 ### Search procedure
 
 The search procedure follows the standard BST approach, but, since the tree's height is logarithmically bounded, the number of comparisons is also logarithmically bounded.
 
-The searching requires at most
-
-$$
-O(\log N)
-$$
-
-operations.
+The searching requires at most $O(\log N)$ operations.
 
 ### Insertion procedure
 
@@ -106,11 +100,11 @@ Adding a new element must not violate the admissibility restriction.
 
 The process consists of the following steps:
 
-1. **Search for insert position.** The search algorithm is applied to the value of the new information while recording the sequence of nodes visited along the way. The sequence is referred to as *recorded chain*.
-2. **Insert the new element.** If the value does not already exist, we look at the last node in the recorded chain and insert the new element as its left or right child, depending on whether the new value is smaller or bigger than the current one.
-3. **Update balance information.** The algorithm updates the binary factors associated with the nodes along the recorded path.
-4. **Identify possible imbalance.** If inserting a new node causes a subtree to become too tall, the admissibility condition may be violated.
-5. **Reorganize the tree.** If an imbalance is detected, the appropriate rotations are performed.
+1. **Search for insert position:** The search algorithm is applied to the value of the new information while recording the sequence of nodes visited along the way. The sequence is referred to as *recorded chain*.
+2. **Insert the new element:** If the value does not already exist, we look at the last node in the recorded chain and insert the new element as its left or right child, depending on whether the new value is smaller or bigger than the current one.
+3. **Update balance information:** The algorithm updates the binary factors associated with the nodes along the recorded path.
+4. **Identify possible imbalance:** If inserting a new node causes a subtree to become too tall, the admissibility condition may be violated.
+5. **Reorganize the tree:** If an imbalance is detected, the appropriate rotations are performed.
 
 ### Balancing procedure
 
@@ -395,12 +389,12 @@ The rest of the code follows the original paper as faithfully as possible.
 
 ## Time and space complexity
 
-| Operation | Time complexity | Auxilliary space |
+| Operation | Time complexity | Auxiliary space |
 |-----------|--------------|------------|
 | Search (find) | $O(\log n)$ | $O(1)$ |
 | Insertion (insert) | $O(\log n)$ | $O(\log n)$ |
 | Inorder traversal (inorder) | $O(n)$ | $O(\log n)$ |
-| Deletion (clear) | $O(n)$ | $O(\log n)$ |
+| Clear (clear) | $O(n)$ | $O(\log n)$ |
 
 ## Legacy
 
