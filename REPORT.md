@@ -399,5 +399,5 @@ The rest of the code follows the original paper as faithfully as possible.
 ## Legacy
 
 The development of AVL trees helped establish a foundation for the study of more advanced data structures.
-They influenced multiple variations of self-balancing search trees developed in the following decades, each exploring different trade-offs between maintaining balance and performing updates.
+They influenced multiple variations of self-balancing search trees developed in the following decades, such as Red-Black Trees and its descendants or other direct variations of AVL trees, like weak and relaxed, each exploring different trade-offs between maintaining balance and performing updates.
 Today, AVL trees remain an important example of how theoretical principles can be translated into practical algorithms.
