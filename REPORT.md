@@ -13,15 +13,6 @@ The name "AVL Trees" is not the original name for the algorithm and was populari
 In standard binary search trees, the ability to maintain a dynamic ordered dictionary comes down mostly to luck: once a root is chosen, nothing stops the tree from quickly becoming unbalanced as new keys are added.
 The AVL algorithm solves this problem, and keeps lookup, insertion, and deletion operations fast even in the worst case, without requiring manual rebuilding of the tree.
 
-## Time and space complexity
-
-| Operation | Average Case | Worst Case |
-|-----------|--------------|------------|
-| Search | $O(\log n)$ | $O(\log n)$ |
-| Insertion | $O(\log n)$ | $O(\log n)$ |
-| Deletion | $O(\log n)$ | $O(\log n)$ |
-| Traversal | $O(n)$ | $O(n)$ |
-
 ## Historical context
 
 Both authors were already established Soviet mathematicians at the time of publication, with Adelson-Velsky working at the Institute for Theoretical and Experimental Physics (ITEP).
@@ -401,3 +392,18 @@ function leftRotate(ref Node subroot)
 We decided to use recursion to implement the recorded chain mentioned in the original paper.
 We also included the taller attribute to check when the balancing function is needed.
 The rest of the code follows the original paper as faithfully as possible.
+
+## Time and space complexity
+
+| Operation | Time complexity | Auxilliary space |
+|-----------|--------------|------------|
+| Search (find) | $O(\log n)$ | $O(1)$ |
+| Insertion (insert) | $O(\log n)$ | $O(\log n)$ |
+| Inorder traversal (inorder) | $O(n)$ | $O(\log n)$ |
+| Deletion (clear) | $O(n)$ | $O(\log n)$ |
+
+## Legacy
+
+The development of AVL trees helped establish a foundation for the study of more advanced data structures.
+They influenced multiple variations of self-balancing search trees developed in the following decades, each exploring different trade-offs between maintaining balance and performing updates.
+Today, AVL trees remain an important example of how theoretical principles can be translated into practical algorithms.
