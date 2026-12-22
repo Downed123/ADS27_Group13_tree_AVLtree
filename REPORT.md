@@ -4,14 +4,14 @@
 ## Introduction
 
 AVL Trees were originally introduced by Soviet mathematicians Georgy M. Adelson-Velsky and Evgenii M. Landis in their paper "[An algorithm for the organization of information](/papers/AED2-10-avl-paper.pdf)", published in Russian in 1962 and later translated into English by Myron J. Ricci in the same year.
-AVL Tree was the first self-balancing binary search tree data structure.
+The AVL tree was the first self-balancing binary search tree data structure.
 
 The name "AVL Trees" is not the original name for the algorithm and was popularized by Caxton C. Foster's 1965 ACM paper ["Information Storage and Retrieval Using AVL Trees"](/papers/Information_storage_and_retrieval_using_AVL_Trees_1965.pdf), where AVL is simply an initialism for the original authors' surnames (**A**delson-**V**elsky **L**andis).
 
 ## Why it was needed
 
 In standard binary search trees, the ability to maintain a dynamic ordered dictionary comes down mostly to luck: once a root is chosen, nothing stops the tree from quickly becoming unbalanced as new keys are added.
-The AVL algorithm solves this problem, and keeps lookup, insertion, and deletion operations fast even in the worst case, without requiring manual rebuilding of the tree.
+The AVL algorithm solves this problem and keeps lookup, insertion, and deletion operations fast even in the worst case, without requiring manual rebuilding of the tree.
 
 ## Historical context
 
@@ -26,42 +26,42 @@ The earliest code implementation we were able to find was Donald Knuth's, writte
 ### Hardware limitations
 
 The AVL algorithm's design was directly shaped by the hardware realities of early-1960s mainframes, such as the M-2 and the M-20.
-The impact can be seen in various design choices, such as requiring only 2 bits per node to record the balance state, instead of storing the full subtree height or size due to the scarcity of fast memory and the decision to favor a linked-node representation, as shifting large sorted arrays was too expensive.
+The impact can be seen in various design choices, such as requiring only 2 bits per node to record the balance state (instead of storing the full subtree height or size) due to the scarcity of fast memory, and favoring a linked-node representation because shifting large sorted arrays was too expensive.
 
 ### Earlier methods
 
 The authors were likely influenced by earlier methods, such as:
 
 - **Unbalanced binary search trees** (1960-1962): independently published by P. F. Windley (1960), A. D. Booth and A. J. T. Colin (1960), and T. N. Hibbard (1962).
-- **Sequential tables**
-- **Linked lists**
+- **Sequential tables**.
+- **Linked lists**.
 
 ## Algorithm reconstruction
 
-The paper considers a situation where information arrives sequentially and must be stored in a computer's memory. each information element:
+The paper considers a situation where information arrives sequentially and must be stored in a computer's memory. Each information element:
 - Occupies a group of consecutive memory cells.
 - Has an associated numerical value (called "information estimate").
 - Must be retrievable by searching for its numerical estimate.
 
 Two operations should remain efficient as the amount of information increases:
-- Searching
-- Recording (inserting new information)
+- Searching.
+- Recording (inserting new information).
 
-A conventional BST does not maintain an efficient structure, as certain sets of information could lead to an highly unbalanced tree. In that situation searching could require examining most of the elements.
+A conventional BST does not maintain an efficient structure, as certain sets of information could lead to a highly unbalanced tree. In that situation searching could require examining most of the elements.
 
 ### The AVL structure
 
 To solve this problem, the authors propose a structure they call an "admissible tree" (what we now know as an AVL tree).
 
 The structure follows the BST principles:
-- Each node is an information element
-- Each node can have a left and right child
-- Elements in the left subtree have smaller estimates than the parent
-- Elements in the right subtree have larger estimate than the parent 
+- Each node is an information element.
+- Each node can have a left and right child.
+- Elements in the left subtree have smaller estimates than the parent.
+- Elements in the right subtree have larger estimates than the parent.
 
 However, an additional restriction is introduced: admissibility. A tree is said to be admissible if, at every node, the difference between the heights of its left and right subtrees does not exceed one in absolute value. This difference is called the balance factor.
 
-The authors specify that to store this balance factor efficiently, each node requires two additional binary indicators to represent whether its left branch is higher (10), its right branch is higher (01), or both are equal heights (00).
+The authors specify that to store this balance factor efficiently, each node requires two additional binary indicators to represent whether its left branch is higher (10), its right branch is higher (01), or both have equal height (00).
 
 The algorithm does not need to store complete subtree heights at every node.
 
@@ -76,13 +76,13 @@ $$
 N_n=N_{n-1}+N_{n-2}+1
 $$
 
-Consequently, the upper bound is established as:
+consequently, the upper bound is established as:
 
 $$
 n < \frac{3}{2}\log_2(N+1)
 $$
 
-Where:
+where:
 - $n$ is the height of the tree.
 - $N$ is the total number of nodes.
 
@@ -92,7 +92,7 @@ The implication is that the tree's height grows logarithmically with the number 
 
 The search procedure follows the standard BST approach, but, since the tree's height is logarithmically bounded, the number of comparisons is also logarithmically bounded.
 
-The searching requires at most $O(\log N)$ operations.
+Searching requires at most $O(\log N)$ operations.
 
 ### Insertion procedure
 
@@ -100,8 +100,8 @@ Adding a new element must not violate the admissibility restriction.
 
 The process consists of the following steps:
 
-1. **Search for insert position:** The search algorithm is applied to the value of the new information while recording the sequence of nodes visited along the way. The sequence is referred to as *recorded chain*.
-2. **Insert the new element:** If the value does not already exist, we look at the last node in the recorded chain and insert the new element as its left or right child, depending on whether the new value is smaller or bigger than the current one.
+1. **Search for insertion position:** The search algorithm is applied to the value of the new information while recording the sequence of nodes visited along the way. The sequence is referred to as *recorded chain*.
+2. **Insert the new element:** If the value does not already exist, we look at the last node in the recorded chain and insert the new element as its left or right child, depending on whether the new value is smaller or bigger than that node's value.
 3. **Update balance information:** The algorithm updates the binary factors associated with the nodes along the recorded path.
 4. **Identify possible imbalance:** If inserting a new node causes a subtree to become too tall, the admissibility condition may be violated.
 5. **Reorganize the tree:** If an imbalance is detected, the appropriate rotations are performed.
@@ -116,7 +116,7 @@ Depending on the previous balance factor of the node, three cases are possible:
 - **Case 2:** The insertion occurs in the shorter subtree. The two subtrees now have the same height, meaning that the overall height of the current subtree doesn't change. The process is complete.
 - **Case 3:** The insertion occurs in the already longer subtree. The difference between the heights of the two subtrees becomes two, violating the admissibility condition. A balancing procedure is required.
 
-The node at which C3 occurs is called the *critical node*.
+The node at which **Case 3** occurs is called the *critical node*.
 
 This process continues until either the height of the current subtree remains unchanged or a critical node is encountered.
 
@@ -124,7 +124,7 @@ This process continues until either the height of the current subtree remains un
 
 When an imbalance occurs, the tree must be reorganized without violating the ordering properties of a BST.
 
-Depending on the direction of the imbalance, either a single or double rotation is required.
+Depending on the direction of the imbalance, either a single or double a rotation is required.
 
 The four rotation cases are the following:
 
@@ -396,8 +396,23 @@ The rest of the code follows the original paper as faithfully as possible.
 | Inorder traversal (inorder) | $O(n)$ | $O(\log n)$ |
 | Clear (clear) | $O(n)$ | $O(\log n)$ |
 
+## Benchmarking results
+
+We tested the AVL tree with the following workloads:
+- sorted insertion (2, 4, 6, 8, 10, 12, 14).
+- reverse insertion (14, 12, 10, 8, 6, 4, 2).
+- randomized insertion (6, 2, 8, 12, 10, 4).
+- zigzag insertion (2, 8, 4, 6).
+
+We used even numbers for insertions so we could test both successful and unsuccessful searches using seeded arrays of present and absent keys.
+
+![compares per operation](plot-images/compares_per_op.png)
+![height vs bounds](plot-images/height_vs_bounds.png)
+![rotations per insert](plot-images/rotations_per_insert.png)
+![time per operation](plot-images/time_per_op.png)
+
+As seen in the plots, the algorithm works as expected.
+
 ## Legacy
 
-The development of AVL trees helped establish a foundation for the study of more advanced data structures.
-They influenced multiple variations of self-balancing search trees developed in the following decades, such as Red-Black Trees and its descendants or other direct variations of AVL trees, like weak and relaxed, each exploring different trade-offs between maintaining balance and performing updates.
-Today, AVL trees remain an important example of how theoretical principles can be translated into practical algorithms.
+The development of AVL trees helped establish a foundation for the study of more advanced data structures. They influenced multiple families of self-balancing search trees in the following decades, such as red-black trees and their descendants, as well as direct variations like weak and relaxed AVL trees, each exploring different trade-offs between maintaining balance and performing updates. Today, AVL trees remain an important example of how theoretical principles can be translated into practical algorithms.

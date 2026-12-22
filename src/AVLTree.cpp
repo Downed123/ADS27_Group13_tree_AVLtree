@@ -84,6 +84,8 @@ void AVLTree::insertRecursive(Node *&subRoot, int key, int val, bool &taller, Tr
         newNode->key = key;
         newNode->value = val;
         newNode->balance = Balance::EQUAL;
+        newNode->left = nullptr;
+        newNode-> right = nullptr;
 
         subRoot = newNode;
 
